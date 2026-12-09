@@ -12,6 +12,7 @@ Provided entirely without support, endorsement, or warranty, either from the con
 
 | Directory / File | Description |
 |---|---|
+| [adc-covalent-conjugate-rosemary/](adc-covalent-conjugate-rosemary/) | Build a covalent antibody-drug-conjugate mimic — maleimide peptide onto an engineered Cys — with `openff-pablo`, Meeko/Vina docking and an RDKit Michael addition, then parameterize and simulate it with OpenFF Rosemary 3.0.0-rc1 + NAGL. |
 | [besmarts-fit/](besmarts-fit/) | Force field fitting with `besmarts` and `smee`/`descent`; SMARTS hierarchy labeling; parameter optimization against QCFractal datasets; hessian support. |
 | [bespokefit_webserver/](bespokefit_webserver/) | Docker/Traefik deployment of `openff-bespokefit` as an HTTPS webservice; proof-of-concept for ASAP Discovery FEC pipelines on AWS. |
 | [build_molecule_many_ways/](build_molecule_many_ways/) | Export single molecules, packed boxes, solvated systems, and mixtures to GROMACS/AMBER/LAMMPS using OpenFF Interchange and Packmol. |

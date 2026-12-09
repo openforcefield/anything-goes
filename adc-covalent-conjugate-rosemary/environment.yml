@@ -1,0 +1,42 @@
+# micromamba create -y -n adc-dock -f environment.yml
+#
+# nglview 4.0.1 renders nothing out of the box: its Python asks for frontend "4.0", but the newest
+# nglview-js-widgets ever published is 3.1.5 (nglviewer/nglview#1181). After creating the env, edit
+# nglview/_frontend.py in the env's site-packages so __frontend_version__ = '3.1.5'.
+# (Downgrading to nglview 3.1.4 does not help: it imports pkg_resources, gone in Python 3.13.)
+name: adc-dock
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  # OpenFF
+  - openff-toolkit-base
+  - openff-interchange-base
+  - openff-forcefields>=2026.11.0   # openff-3.0.0-rc1.offxml (Rosemary RC1)
+  - openff-nagl
+  - openff-nagl-models
+  - openff-units
+  # docking
+  - vina=1.2.7
+  - gemmi                           # lets meeko read the receptor PDB (--read_pdb)
+  - scipy
+  # structure prep and simulation
+  - rdkit
+  - openmm
+  - pdbfixer
+  - mdtraj
+  # notebook
+  - jupyterlab
+  - ipywidgets
+  - nglview
+  - pandas
+  - numpy
+  - matplotlib
+  - pip
+  - pip:
+    - meeko==0.8.0                  # conda-forge only has 0.6
+    # pablo (OpenFF's next PDB loader) isn't released yet. rustworkx comes from PyPI because
+    # conda-forge has no Python 3.13 build of it.
+    - rustworkx
+    - pyxdg
+    - git+https://github.com/openforcefield/openff-pablo.git@6df7269
